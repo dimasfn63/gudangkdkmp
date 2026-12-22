@@ -7,6 +7,7 @@ const HALAMAN_TERLINDUNGI = [
   "/super-admin",
   "/cooperative",
   "/status-pendaftaran",
+  "/akun",
 ];
 
 // Menyegarkan sesi Supabase di setiap permintaan dan mengarahkan

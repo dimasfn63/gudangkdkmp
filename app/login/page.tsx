@@ -14,7 +14,8 @@ export default function LoginPage() {
           <LoginForm />
         </div>
         <p className="mt-4 text-center text-xs text-slate-500">
-          Belum punya akun? Pendaftaran koperasi segera tersedia.
+          Akun dibuat oleh admin aplikasi. Hubungi admin jika Anda belum
+          memilikinya.
         </p>
       </div>
     </main>
