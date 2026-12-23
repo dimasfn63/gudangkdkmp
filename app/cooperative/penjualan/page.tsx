@@ -16,13 +16,15 @@ async function Isi({
   searchParams: Promise<{ dari?: string; sampai?: string }>;
 }) {
   const sp = await searchParams;
-  const hariIni = hariIniJakarta();
-  const dari = sp.dari && TGL.test(sp.dari) ? sp.dari : hariIni;
-  const sampai = sp.sampai && TGL.test(sp.sampai) ? sp.sampai : hariIni;
 
+  // createClient() memanggil connection(), jadi jam dibaca sesudahnya (saat request).
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   if (!data?.claims) redirect("/login");
+
+  const hariIni = hariIniJakarta();
+  const dari = sp.dari && TGL.test(sp.dari) ? sp.dari : hariIni;
+  const sampai = sp.sampai && TGL.test(sp.sampai) ? sp.sampai : hariIni;
 
   const koperasi = await ambilKoperasiSaya(supabase);
   if (!koperasi) redirect("/dashboard");
