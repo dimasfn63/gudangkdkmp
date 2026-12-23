@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { AkunBar } from "@/components/layout/akun-bar";
 import { MenuKoperasi } from "@/components/layout/menu-koperasi";
+import { formatRupiah, hariIniJakarta } from "@/lib/format";
 
 async function Isi() {
   const supabase = await createClient();
@@ -27,6 +28,18 @@ async function Isi() {
     .eq("status", "active")
     .limit(1000);
 
+  const hari = hariIniJakarta();
+  const { data: jualHariIni } = await supabase
+    .from("sales")
+    .select("total")
+    .eq("cooperative_id", koperasi.id)
+    .eq("status", "completed")
+    .gte("sold_at", `${hari}T00:00:00+07:00`)
+    .lte("sold_at", `${hari}T23:59:59.999+07:00`)
+    .limit(5000);
+  const jumlahTransaksi = (jualHariIni ?? []).length;
+  const totalHariIni = (jualHariIni ?? []).reduce((a, s) => a + Number(s.total), 0);
+
   const barang = stokBarang ?? [];
   const perluIsiUlang = barang.filter((b) => {
     const stok = Number(b.stock);
@@ -42,7 +55,13 @@ async function Isi() {
         <h1 className="text-2xl font-bold">Dashboard {koperasi.name}</h1>
         <p className="text-sm text-slate-600">{koperasi.regency}</p>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        <div className="mt-6 rounded-lg border bg-white p-4">
+          <p className="text-sm text-slate-500">Penjualan hari ini</p>
+          <p className="text-3xl font-bold">{formatRupiah(totalHariIni)}</p>
+          <p className="text-sm text-slate-500">{jumlahTransaksi} transaksi</p>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
           <div className="rounded-lg border bg-white p-4">
             <p className="text-sm text-slate-500">UMKM terdata</p>
             <p className="text-3xl font-bold">{jumlahUmkm ?? 0}</p>
@@ -60,6 +79,9 @@ async function Isi() {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/cooperative/kasir" className="rounded-md bg-[#C8102E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8F001B]">
+            Buka kasir
+          </Link>
           <Link href="/cooperative/umkm/baru" className="rounded-md bg-[#C8102E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8F001B]">
             + Tambah UMKM
           </Link>
@@ -72,9 +94,6 @@ async function Isi() {
             </Link>
           )}
         </div>
-        <p className="mt-6 text-sm text-slate-500">
-          Modul kasir menyusul di tahap berikutnya.
-        </p>
       </main>
     </>
   );
