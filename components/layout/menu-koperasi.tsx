@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
 
-type Menu = "dashboard" | "kasir" | "penjualan" | "umkm" | "stok" | "petugas";
+type Menu = "dashboard" | "kasir" | "penjualan" | "laporan" | "umkm" | "stok" | "impor" | "petugas";
 
 // Menu menyesuaikan peran: manajer melihat semua, kasir hanya Kasir dan
 // Penjualan, petugas gudang hanya Stok. (Hak akses sebenarnya dijaga database.)
@@ -21,8 +21,10 @@ export async function MenuKoperasi({ aktif }: { aktif: Menu }) {
     { menu: "dashboard", href: "/cooperative/dashboard", teks: "Dashboard", boleh: true },
     { menu: "kasir", href: "/cooperative/kasir", teks: "Kasir", boleh: manajer || peran === "cashier" },
     { menu: "penjualan", href: "/cooperative/penjualan", teks: "Penjualan", boleh: manajer || peran === "cashier" },
+    { menu: "laporan", href: "/cooperative/laporan", teks: "Laporan", boleh: manajer },
     { menu: "umkm", href: "/cooperative/umkm", teks: "Data UMKM", boleh: manajer || peran === null },
     { menu: "stok", href: "/cooperative/stok", teks: "Stok", boleh: manajer || peran === "warehouse" },
+    { menu: "impor", href: "/cooperative/impor", teks: "Impor", boleh: manajer },
     { menu: "petugas", href: "/cooperative/petugas", teks: "Petugas", boleh: manajer },
   ];
 

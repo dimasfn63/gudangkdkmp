@@ -13,7 +13,7 @@ const TGL = /^\d{4}-\d{2}-\d{2}$/;
 async function Isi({
   searchParams,
 }: {
-  searchParams: Promise<{ dari?: string; sampai?: string }>;
+  searchParams: Promise<{ dari?: string; sampai?: string; q?: string }>;
 }) {
   const sp = await searchParams;
 
@@ -29,7 +29,10 @@ async function Isi({
   const koperasi = await ambilKoperasiSaya(supabase);
   if (!koperasi) redirect("/dashboard");
 
-  const { data: baris, error } = await supabase
+  // Pencarian: buang karakter yang berarti khusus di filter PostgREST.
+  const q = (sp.q ?? "").replace(/[^a-zA-Z0-9 \-._]/g, "").trim().slice(0, 40);
+
+  let kueri = supabase
     .from("sales")
     .select("id, sale_number, sold_at, customer_name, total, payment_method, status")
     .eq("cooperative_id", koperasi.id)
@@ -37,6 +40,8 @@ async function Isi({
     .lte("sold_at", `${sampai}T23:59:59.999+07:00`)
     .order("sold_at", { ascending: false })
     .limit(500);
+  if (q) kueri = kueri.or(`sale_number.ilike.%${q}%,customer_name.ilike.%${q}%`);
+  const { data: baris, error } = await kueri;
 
   const daftar = baris ?? [];
   const selesai = daftar.filter((s) => s.status === "completed");
@@ -78,6 +83,10 @@ async function Isi({
           <div className="space-y-1">
             <label htmlFor="sampai" className="text-sm font-medium">Sampai</label>
             <input id="sampai" name="sampai" type="date" defaultValue={sampai} className="rounded-md border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="q" className="text-sm font-medium">Cari</label>
+            <input id="q" name="q" defaultValue={q} placeholder="No. transaksi / pelanggan" className="rounded-md border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <button type="submit" className="rounded-md border px-4 py-2 text-sm font-medium hover:bg-slate-50">
             Tampilkan
@@ -158,7 +167,7 @@ async function Isi({
 export default function PenjualanPage({
   searchParams,
 }: {
-  searchParams: Promise<{ dari?: string; sampai?: string }>;
+  searchParams: Promise<{ dari?: string; sampai?: string; q?: string }>;
 }) {
   return (
     <Suspense fallback={<p className="p-8">Memuat...</p>}>
