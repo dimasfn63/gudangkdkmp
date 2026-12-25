@@ -4,8 +4,6 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
-import { AkunBar } from "@/components/layout/akun-bar";
-import { MenuKoperasi } from "@/components/layout/menu-koperasi";
 import { ImporForm } from "./impor-form";
 
 async function Isi({ searchParams }: { searchParams: Promise<{ jenis?: string }> }) {
@@ -27,8 +25,6 @@ async function Isi({ searchParams }: { searchParams: Promise<{ jenis?: string }>
 
   return (
     <>
-      <AkunBar email={data.claims.email} />
-      <MenuKoperasi aktif="impor" />
       <main className="mx-auto max-w-2xl space-y-4 p-4 sm:p-6">
         <h1 className="text-2xl font-bold">Impor dari Excel</h1>
         <div className="flex gap-2">

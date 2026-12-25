@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "SI-KDKMP",
+  title: "Gudang KDKMP",
   description:
     "Sistem informasi pendamping untuk manajer Koperasi Desa/Kelurahan Merah Putih.",
 };
@@ -40,7 +40,7 @@ export default function BerandaPage() {
     <div className="min-h-screen bg-[#F4F5F8] text-[#263238]">
       <header className="border-b bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-          <span className="text-lg font-bold text-[#C8102E]">SI-KDKMP</span>
+          <span className="text-lg font-bold text-[#C8102E]">Gudang KDKMP</span>
           <Link
             href="/login"
             className="rounded-md bg-[#C8102E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8F001B]"
@@ -57,7 +57,7 @@ export default function BerandaPage() {
             <br className="hidden sm:block" /> untuk manajer KDKMP
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-slate-600">
-            SI-KDKMP membantu manajer Koperasi Desa/Kelurahan Merah Putih
+            Gudang KDKMP membantu manajer Koperasi Desa/Kelurahan Merah Putih
             mencatat data UMKM, stok, dan penjualan sebagai cadangan dan
             pendamping aplikasi utama.
           </p>
@@ -89,7 +89,7 @@ export default function BerandaPage() {
       </main>
 
       <footer className="border-t bg-white py-4 text-center text-xs text-slate-500">
-        SI-KDKMP &middot; Akun dibuat oleh admin aplikasi
+        Gudang KDKMP &middot; Akun dibuat oleh admin aplikasi
       </footer>
     </div>
   );

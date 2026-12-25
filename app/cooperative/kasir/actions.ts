@@ -5,44 +5,19 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { TARIF_PPN } from "@/lib/kasir";
+import { pesanDb } from "@/lib/pesan-db";
 import {
   batalSchema,
   idSchema,
   penjualanSchema,
+  returSchema,
   type PenjualanInput,
+  type ReturInput,
 } from "@/lib/validations/kasir";
 
 export type KasirState = { error?: string };
 
-function pesanDb(message?: string, code?: string): string {
-  const m = message ?? "";
-  if (m.includes("STOK_TIDAK_CUKUP")) {
-    const nama = m.split("STOK_TIDAK_CUKUP:")[1]?.split("\n")[0]?.trim();
-    return `Stok tidak cukup${nama ? ` untuk "${nama}"` : ""}. Kurangi jumlahnya.`;
-  }
-  if (m.includes("BARANG_NONAKTIF")) {
-    const nama = m.split("BARANG_NONAKTIF:")[1]?.split("\n")[0]?.trim();
-    return `Barang${nama ? ` "${nama}"` : ""} sudah nonaktif.`;
-  }
-  if (m.includes("UANG_KURANG")) return "Uang yang dibayarkan kurang dari total.";
-  if (m.includes("DISKON_TIDAK_VALID")) return "Diskon tidak valid (melebihi total atau persen lebih dari 100).";
-  if (m.includes("TARIF_TIDAK_VALID")) return "Tarif PPN tidak valid.";
-  if (m.includes("JUMLAH_TIDAK_VALID")) return "Jumlah barang tidak valid.";
-  if (m.includes("BARANG_TIDAK_DITEMUKAN")) return "Ada barang yang tidak ditemukan.";
-  if (m.includes("PELANGGAN_TIDAK_DITEMUKAN")) return "UMKM pelanggan tidak ditemukan.";
-  if (m.includes("TIDAK_BERHAK")) return "Anda tidak berhak melakukan transaksi ini.";
-  if (m.includes("KERANJANG_TIDAK_VALID")) return "Keranjang tidak valid.";
-  if (m.includes("METODE_TIDAK_VALID")) return "Metode pembayaran tidak valid.";
-  if (m.includes("TRANSAKSI_TIDAK_DITEMUKAN")) return "Transaksi tidak ditemukan.";
-  if (m.includes("SUDAH_DIBATALKAN")) return "Transaksi ini sudah dibatalkan.";
-  if (m.includes("ALASAN_TIDAK_VALID")) return "Alasan pembatalan minimal 3 karakter.";
-  if (code === "42501") return "Anda tidak berhak melakukan tindakan ini.";
-  return `Gagal menyimpan. (kode: ${code ?? "?"})`;
-}
-
-export async function simpanPenjualan(
-  payload: PenjualanInput
-): Promise<KasirState> {
+export async function simpanPenjualan(payload: PenjualanInput): Promise<KasirState> {
   const supabase = await createClient();
   const { data: sesi } = await supabase.auth.getClaims();
   if (!sesi?.claims) return { error: "Sesi berakhir. Silakan masuk lagi." };
@@ -59,7 +34,12 @@ export async function simpanPenjualan(
   const { data: id, error } = await supabase.rpc("create_sale", {
     p_cooperative_id: koperasi.id,
     p_umkm_id: d.umkm_id,
-    p_lines: d.baris,
+    p_lines: d.baris.map((b) => ({
+      item_id: b.item_id,
+      quantity: b.quantity,
+      discount_type: b.discount_type,
+      discount_value: b.discount_type === "none" ? 0 : b.discount_value,
+    })),
     p_discount_type: d.discount_type,
     p_discount_value: d.discount_type === "none" ? 0 : d.discount_value,
     p_tax_rate: d.pakai_ppn ? TARIF_PPN : 0,
@@ -74,6 +54,7 @@ export async function simpanPenjualan(
   }
 
   revalidatePath("/cooperative/kasir");
+  revalidatePath("/cooperative/shift");
   revalidatePath("/cooperative/penjualan");
   revalidatePath("/cooperative/stok");
   revalidatePath("/cooperative/dashboard");
@@ -110,4 +91,39 @@ export async function batalkanPenjualan(
   revalidatePath("/cooperative/stok");
   revalidatePath("/cooperative/dashboard");
   redirect(`/cooperative/penjualan/${id}`);
+}
+
+export async function buatRetur(
+  saleId: string,
+  payload: ReturInput
+): Promise<KasirState> {
+  if (!idSchema.safeParse(saleId).success) return { error: "Data tidak valid." };
+
+  const supabase = await createClient();
+  const { data: sesi } = await supabase.auth.getClaims();
+  if (!sesi?.claims) return { error: "Sesi berakhir. Silakan masuk lagi." };
+
+  const parsed = returSchema.safeParse(payload);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Data tidak valid." };
+  }
+  const d = parsed.data;
+
+  const { error } = await supabase.rpc("create_return", {
+    p_sale_id: saleId,
+    p_lines: d.baris,
+    p_reason: d.reason,
+    p_refund_method: d.refund_method,
+  });
+  if (error) {
+    console.error("retur gagal:", error);
+    return { error: pesanDb(error.message, error.code) };
+  }
+
+  revalidatePath("/cooperative/penjualan");
+  revalidatePath(`/cooperative/penjualan/${saleId}`);
+  revalidatePath("/cooperative/shift");
+  revalidatePath("/cooperative/stok");
+  revalidatePath("/cooperative/laporan");
+  redirect(`/cooperative/penjualan/${saleId}`);
 }

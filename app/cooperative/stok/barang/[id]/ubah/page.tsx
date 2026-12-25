@@ -3,8 +3,6 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
-import { AkunBar } from "@/components/layout/akun-bar";
-import { MenuKoperasi } from "@/components/layout/menu-koperasi";
 import { idSchema } from "@/lib/validations/stok";
 import { BarangForm } from "../../../barang-form";
 import { ubahBarang } from "../../../actions";
@@ -32,8 +30,6 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      <AkunBar email={data.claims.email} />
-      <MenuKoperasi aktif="stok" />
       <main className="mx-auto max-w-2xl p-4 sm:p-6">
         <Link
           href={`/cooperative/stok/barang/${id}`}

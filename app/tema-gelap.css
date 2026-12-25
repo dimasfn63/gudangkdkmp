@@ -1,0 +1,84 @@
+/*
+ * Mode gelap Gudang KDKMP.
+ * Aktif bila pembungkus halaman memiliki kelas "tema-gelap" (diatur lewat cookie "tema").
+ * Berkas ini sengaja tidak memakai varian dark: milik Tailwind supaya tidak
+ * bergantung pada globals.css.
+ */
+.tema-gelap {
+  color-scheme: dark;
+  background: #0b1220;
+  color: #e5e7eb;
+  /* variabel shadcn/ui (dipakai komponen Button dkk.) */
+  --background: #0b1220;
+  --foreground: #e5e7eb;
+  --card: #111a2e;
+  --card-foreground: #e5e7eb;
+  --popover: #111a2e;
+  --popover-foreground: #e5e7eb;
+  --muted: #1b2740;
+  --muted-foreground: #94a3b8;
+  --accent: #1b2740;
+  --accent-foreground: #e5e7eb;
+  --border: #2a3650;
+  --input: #2a3650;
+}
+
+/* Garis tepi bawaan */
+.tema-gelap .border, .tema-gelap .border-t, .tema-gelap .border-b,
+.tema-gelap .border-l, .tema-gelap .border-r, .tema-gelap .border-y, .tema-gelap .border-x {
+  border-color: #2a3650;
+}
+.tema-gelap .border-slate-300 { border-color: #3b4a68; }
+.tema-gelap .border-dashed { border-color: #3b4a68; }
+.tema-gelap .border-\[\#C8102E\] { border-color: #ff6b81; }
+.tema-gelap .hover\:border-\[\#C8102E\]:hover { border-color: #ff6b81; }
+.tema-gelap .focus\:border-\[\#C8102E\]:focus { border-color: #ff6b81; }
+.tema-gelap .focus\:ring-\[\#C8102E\]\/20:focus { --tw-ring-color: rgba(255, 107, 129, 0.3); }
+
+/* Latar */
+.tema-gelap .bg-white { background-color: #111a2e; }
+.tema-gelap .bg-slate-50 { background-color: #0f1729; }
+.tema-gelap .bg-\[\#F4F5F8\] { background-color: #0b1220; }
+.tema-gelap .bg-slate-100 { background-color: #1b2740; }
+.tema-gelap .bg-slate-200 { background-color: #26334d; }
+.tema-gelap .bg-slate-300 { background-color: #334155; }
+.tema-gelap .bg-red-50 { background-color: rgba(200, 16, 46, 0.16); }
+.tema-gelap .bg-red-100 { background-color: rgba(200, 16, 46, 0.26); }
+.tema-gelap .bg-green-50 { background-color: rgba(34, 197, 94, 0.12); }
+.tema-gelap .bg-green-100 { background-color: rgba(34, 197, 94, 0.22); }
+.tema-gelap .bg-amber-100 { background-color: rgba(245, 158, 11, 0.2); }
+.tema-gelap .hover\:bg-slate-50:hover { background-color: #16213a; }
+.tema-gelap .hover\:bg-slate-100:hover { background-color: #1b2740; }
+.tema-gelap .hover\:bg-red-50:hover { background-color: rgba(200, 16, 46, 0.18); }
+.tema-gelap .disabled\:bg-slate-100:disabled { background-color: #1b2740; }
+.tema-gelap .file\:bg-slate-50::file-selector-button { background-color: #1b2740; color: #e5e7eb; }
+
+/* Teks */
+.tema-gelap .text-slate-900, .tema-gelap .text-\[\#263238\] { color: #e5e7eb; }
+.tema-gelap .text-slate-700 { color: #cbd5e1; }
+.tema-gelap .text-slate-600 { color: #b3bfd0; }
+.tema-gelap .text-slate-500 { color: #94a3b8; }
+.tema-gelap .text-slate-400 { color: #7d8ba1; }
+.tema-gelap .text-\[\#C8102E\] { color: #ff7a8f; }
+.tema-gelap .text-red-700 { color: #fca5a5; }
+.tema-gelap .text-red-800 { color: #fecaca; }
+.tema-gelap .text-green-700 { color: #4ade80; }
+.tema-gelap .text-green-800 { color: #86efac; }
+.tema-gelap .text-amber-700 { color: #fbbf24; }
+.tema-gelap .text-amber-800 { color: #fcd34d; }
+.tema-gelap .hover\:bg-\[\#8F001B\]:hover { background-color: #a30c26; }
+
+/* Isian formulir */
+.tema-gelap input, .tema-gelap select, .tema-gelap textarea {
+  background-color: #0f1729;
+  color: #e5e7eb;
+  border-color: #3b4a68;
+}
+.tema-gelap input::placeholder, .tema-gelap textarea::placeholder { color: #6b7a93; }
+.tema-gelap input:disabled, .tema-gelap select:disabled, .tema-gelap textarea:disabled {
+  background-color: #1b2740;
+}
+.tema-gelap table { color: inherit; }
+.tema-gelap a.text-\[\#C8102E\]:hover { color: #ffa3b1; }
+.tema-gelap .shadow-sm, .tema-gelap .shadow-xl { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+.tema-gelap ::selection { background: rgba(255, 107, 129, 0.35); }

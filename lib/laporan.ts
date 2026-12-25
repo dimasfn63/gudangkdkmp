@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export type Ringkasan = {
   trx_count: number; subtotal: number; discount: number; tax: number;
   total: number; cost: number; gross_profit: number; voided_count: number;
+  return_count: number; return_amount: number;
 };
 export type Harian = { day: string; trx_count: number; total: number; gross_profit: number };
 export type Terlaris = { item_name: string; unit: string; quantity: number; revenue: number; profit: number };
@@ -20,6 +21,7 @@ const num = (v: unknown) => Number(v ?? 0);
 
 const kosong: Ringkasan = {
   trx_count: 0, subtotal: 0, discount: 0, tax: 0, total: 0, cost: 0, gross_profit: 0, voided_count: 0,
+  return_count: 0, return_amount: 0,
 };
 
 export async function ambilLaporan(
@@ -42,7 +44,7 @@ export async function ambilLaporan(
     console.error("laporan gagal:", galat);
     const pesan = galat.message?.includes("RENTANG_TIDAK_VALID")
       ? "Rentang tanggal tidak valid (maksimal 400 hari)."
-      : `Gagal membaca laporan. [kode: ${galat.code ?? "?"}] Pastikan SQL tahap 7 sudah dijalankan.`;
+      : `Gagal membaca laporan. [kode: ${galat.code ?? "?"}] Pastikan SQL tahap 7 dan 8 sudah dijalankan.`;
     return { error: pesan, ringkasan: kosong, harian: [], terlaris: [], perMetode: [] };
   }
 
@@ -54,6 +56,7 @@ export async function ambilLaporan(
           discount: num(baris.discount), tax: num(baris.tax), total: num(baris.total),
           cost: num(baris.cost), gross_profit: num(baris.gross_profit),
           voided_count: num(baris.voided_count),
+          return_count: num(baris.return_count), return_amount: num(baris.return_amount),
         }
       : kosong,
     harian: ((h.data ?? []) as Record<string, unknown>[]).map((x) => ({

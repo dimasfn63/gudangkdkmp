@@ -3,8 +3,6 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
-import { AkunBar } from "@/components/layout/akun-bar";
-import { MenuKoperasi } from "@/components/layout/menu-koperasi";
 import { AksiPetugas, FormTambahPetugas } from "./petugas-client";
 
 const NAMA_PERAN: Record<string, string> = {
@@ -39,8 +37,6 @@ async function Isi() {
 
   return (
     <>
-      <AkunBar email={data.claims.email} />
-      <MenuKoperasi aktif="petugas" />
       <main className="mx-auto max-w-2xl space-y-4 p-4 sm:p-6">
         <h1 className="text-2xl font-bold">Petugas {koperasi.name}</h1>
 

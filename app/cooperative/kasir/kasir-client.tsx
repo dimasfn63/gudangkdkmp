@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { formatAngka, formatRupiah } from "@/lib/format";
-import { hitungTotal, TARIF_PPN, type JenisDiskon, type MetodeBayar } from "@/lib/kasir";
+import { hitungBaris, hitungTotal, TARIF_PPN, type JenisDiskon, type MetodeBayar } from "@/lib/kasir";
 import { simpanPenjualan } from "./actions";
 
 type Barang = { id: string; name: string; unit: string; harga: number; stok: number };
@@ -14,6 +14,7 @@ const kelasInput =
 export function KasirClient({ barang, umkm }: { barang: Barang[]; umkm: Umkm[] }) {
   const [cari, setCari] = useState("");
   const [keranjang, setKeranjang] = useState<Record<string, string>>({});
+  const [diskonBaris, setDiskonBaris] = useState<Record<string, { jenis: JenisDiskon; nilai: string }>>({});
   const [umkmId, setUmkmId] = useState("");
   const [jenisDiskon, setJenisDiskon] = useState<JenisDiskon>("none");
   const [nilaiDiskon, setNilaiDiskon] = useState("");
@@ -33,11 +34,21 @@ export function KasirClient({ barang, umkm }: { barang: Barang[]; umkm: Umkm[] }
   }, [cari, barang]);
 
   const baris = Object.entries(keranjang)
-    .map(([id, q]) => ({ b: peta.get(id), qty: Number(q) }))
-    .filter((x): x is { b: Barang; qty: number } => !!x.b);
+    .map(([id, q]) => ({
+      b: peta.get(id),
+      qty: Number(q),
+      dj: diskonBaris[id]?.jenis ?? ("none" as JenisDiskon),
+      dn: Number(diskonBaris[id]?.nilai) || 0,
+    }))
+    .filter((x): x is { b: Barang; qty: number; dj: JenisDiskon; dn: number } => !!x.b);
 
   const hitung = hitungTotal(
-    baris.map((x) => ({ qty: Number.isFinite(x.qty) ? x.qty : 0, harga: x.b.harga })),
+    baris.map((x) => ({
+      qty: Number.isFinite(x.qty) ? x.qty : 0,
+      harga: x.b.harga,
+      diskonJenis: x.dj,
+      diskonNilai: x.dn,
+    })),
     jenisDiskon,
     Number(nilaiDiskon) || 0,
     pakaiPpn ? TARIF_PPN : 0
@@ -60,7 +71,12 @@ export function KasirClient({ barang, umkm }: { barang: Barang[]; umkm: Umkm[] }
     startTransition(async () => {
       const hasil = await simpanPenjualan({
         umkm_id: umkmId || null,
-        baris: baris.map((x) => ({ item_id: x.b.id, quantity: x.qty })),
+        baris: baris.map((x) => ({
+          item_id: x.b.id,
+          quantity: x.qty,
+          discount_type: x.dj,
+          discount_value: x.dj === "none" ? 0 : x.dn,
+        })),
         discount_type: jenisDiskon,
         discount_value: Number(nilaiDiskon) || 0,
         pakai_ppn: pakaiPpn,
@@ -122,21 +138,27 @@ export function KasirClient({ barang, umkm }: { barang: Barang[]; umkm: Umkm[] }
         )}
 
         <div className="space-y-2">
-          {baris.map(({ b, qty }) => {
+          {baris.map(({ b, qty, dj, dn }) => {
             const lebih = qty > b.stok;
+            const hb = hitungBaris({ qty: Number.isFinite(qty) ? qty : 0, harga: b.harga, diskonJenis: dj, diskonNilai: dn });
             return (
               <div key={b.id} className="rounded-md border p-2 text-sm">
                 <div className="flex items-start justify-between gap-2">
                   <span className="font-medium">{b.name}</span>
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
                       setKeranjang((k) => {
                         const baru = { ...k };
                         delete baru[b.id];
                         return baru;
-                      })
-                    }
+                      });
+                      setDiskonBaris((d) => {
+                        const baru = { ...d };
+                        delete baru[b.id];
+                        return baru;
+                      });
+                    }}
                     className="text-xs text-[#C8102E] hover:underline"
                   >
                     Hapus
@@ -156,9 +178,39 @@ export function KasirClient({ barang, umkm }: { barang: Barang[]; umkm: Umkm[] }
                   <span className="text-slate-500">
                     {b.unit} × {formatRupiah(b.harga)}
                   </span>
-                  <span className="ml-auto font-semibold">
-                    {formatRupiah(Math.round((Number.isFinite(qty) ? qty : 0) * b.harga))}
-                  </span>
+                  <span className="ml-auto font-semibold">{formatRupiah(hb.bersih)}</span>
+                </div>
+                <div className="mt-1 flex items-center gap-2 text-xs">
+                  <select
+                    value={dj}
+                    onChange={(e) =>
+                      setDiskonBaris((d) => ({
+                        ...d,
+                        [b.id]: { jenis: e.target.value as JenisDiskon, nilai: d[b.id]?.nilai ?? "" },
+                      }))
+                    }
+                    className="rounded-md border border-slate-300 px-2 py-1"
+                    aria-label={`Diskon ${b.name}`}
+                  >
+                    <option value="none">Tanpa diskon barang</option>
+                    <option value="percent">Diskon %</option>
+                    <option value="amount">Diskon Rp</option>
+                  </select>
+                  {dj !== "none" && (
+                    <input
+                      type="number"
+                      min="0"
+                      step="any"
+                      inputMode="decimal"
+                      value={diskonBaris[b.id]?.nilai ?? ""}
+                      onChange={(e) =>
+                        setDiskonBaris((d) => ({ ...d, [b.id]: { jenis: dj, nilai: e.target.value } }))
+                      }
+                      className="w-24 rounded-md border border-slate-300 px-2 py-1"
+                      aria-label={`Nilai diskon ${b.name}`}
+                    />
+                  )}
+                  {hb.diskon > 0 && <span className="text-slate-500">hemat {formatRupiah(hb.diskon)}</span>}
                 </div>
                 {lebih && (
                   <p className="mt-1 text-xs text-red-700">
@@ -182,7 +234,7 @@ export function KasirClient({ barang, umkm }: { barang: Barang[]; umkm: Umkm[] }
 
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label htmlFor="jd" className="text-sm font-medium">Diskon</label>
+            <label htmlFor="jd" className="text-sm font-medium">Diskon transaksi</label>
             <select
               id="jd"
               value={jenisDiskon}

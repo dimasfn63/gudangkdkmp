@@ -3,8 +3,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
-import { AkunBar } from "@/components/layout/akun-bar";
-import { MenuKoperasi } from "@/components/layout/menu-koperasi";
 import { JENIS_USAHA } from "@/lib/validations/umkm";
 
 type Props = {
@@ -47,8 +45,6 @@ async function Isi({ searchParams }: Props) {
 
   return (
     <>
-      <AkunBar email={data.claims.email} />
-      <MenuKoperasi aktif="umkm" />
       <main className="mx-auto max-w-3xl p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>

@@ -4,8 +4,6 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
-import { AkunBar } from "@/components/layout/akun-bar";
-import { MenuKoperasi } from "@/components/layout/menu-koperasi";
 import { formatRupiah, hariIniJakarta } from "@/lib/format";
 import { tambahHari } from "@/lib/tanggal";
 
@@ -74,8 +72,6 @@ async function Isi() {
 
   return (
     <>
-      <AkunBar email={data.claims.email} />
-      <MenuKoperasi aktif="dashboard" />
       <main className="mx-auto max-w-3xl p-4 sm:p-6">
         <h1 className="text-2xl font-bold">Dashboard {koperasi.name}</h1>
         <p className="text-sm text-slate-600">{koperasi.regency}</p>
@@ -128,6 +124,9 @@ async function Isi() {
           {bisaJual && <Link href="/cooperative/kasir" className={tombol}>Buka kasir</Link>}
           {manajer && <Link href="/cooperative/umkm/baru" className={tombol}>+ Tambah UMKM</Link>}
           {manajer && <Link href="/cooperative/stok/baru" className={tombol}>+ Tambah barang</Link>}
+          {bisaJual && <Link href="/cooperative/shift" className={tombolPutih}>Shift kasir</Link>}
+          {bisaStok && <Link href="/cooperative/penerimaan/baru" className={tombolPutih}>Terima barang</Link>}
+          {bisaStok && <Link href="/cooperative/opname/baru" className={tombolPutih}>Stok opname</Link>}
           {bisaStok && perluIsiUlang > 0 && (
             <Link href="/cooperative/stok?menipis=1" className={tombolPutih}>Lihat barang menipis</Link>
           )}

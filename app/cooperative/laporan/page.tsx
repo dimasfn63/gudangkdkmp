@@ -4,8 +4,6 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
-import { AkunBar } from "@/components/layout/akun-bar";
-import { MenuKoperasi } from "@/components/layout/menu-koperasi";
 import { formatAngka, formatRupiah, hariIniJakarta } from "@/lib/format";
 import { NAMA_METODE } from "@/lib/kasir";
 import { ambilLaporan } from "@/lib/laporan";
@@ -56,8 +54,6 @@ async function Isi({
 
   return (
     <>
-      <AkunBar email={data.claims.email} />
-      <MenuKoperasi aktif="laporan" />
       <main className="mx-auto max-w-3xl space-y-4 p-4 sm:p-6">
         <h1 className="text-2xl font-bold">Laporan penjualan</h1>
 
@@ -97,12 +93,13 @@ async function Isi({
         )}
 
         <div className="grid gap-3 sm:grid-cols-3">
-          {kartu("Total penjualan", formatRupiah(r.total), `${r.trx_count} transaksi`)}
+          {kartu("Penjualan bersih", formatRupiah(r.total - r.return_amount), `${r.trx_count} transaksi, setelah retur`)}
           {kartu("Laba kotor", formatRupiah(r.gross_profit), "subtotal − diskon − harga beli")}
           {kartu("Rata-rata per transaksi", formatRupiah(rata))}
           {kartu("Diskon diberikan", formatRupiah(r.discount))}
           {kartu("PPN dipungut", formatRupiah(r.tax), "bukan pendapatan koperasi")}
           {kartu("Transaksi dibatalkan", String(r.voided_count))}
+          {kartu("Retur", formatRupiah(r.return_amount), `${r.return_count} retur`)}
         </div>
 
         <section className="rounded-lg border bg-white p-4">
@@ -148,7 +145,7 @@ async function Isi({
             <ul className="space-y-2 text-sm">
               {lap.perMetode.map((m) => (
                 <li key={m.payment_method} className="flex justify-between">
-                  <span>{NAMA_METODE[m.payment_method] ?? m.payment_method} ({m.trx_count})</span>
+                  <span>{NAMA_METODE[m.payment_method] ?? m.payment_method} ({m.trx_count}) <span className="text-xs text-slate-500">setelah retur</span></span>
                   <span className="font-medium">{formatRupiah(m.total)}</span>
                 </li>
               ))}
@@ -157,7 +154,7 @@ async function Isi({
         </div>
         <p className="text-xs text-slate-500">
           Laba kotor memakai harga beli saat barang terjual dan belum dikurangi biaya operasional.
-          Transaksi yang dibatalkan tidak dihitung.
+          Transaksi yang dibatalkan tidak dihitung; retur sudah dikurangkan pada tanggal retur.
         </p>
       </main>
     </>

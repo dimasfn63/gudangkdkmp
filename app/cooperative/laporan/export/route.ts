@@ -41,7 +41,10 @@ export async function GET(request: Request) {
     ["Subtotal", r.subtotal],
     ["Diskon", r.discount],
     ["PPN dipungut", r.tax],
-    ["Total penjualan", r.total],
+    ["Total penjualan (sebelum retur)", r.total],
+    ["Jumlah retur", r.return_count],
+    ["Uang retur", r.return_amount],
+    ["Penjualan bersih", r.total - r.return_amount],
     ["Harga beli barang terjual", r.cost],
     ["Laba kotor", r.gross_profit],
     ["Transaksi dibatalkan", r.voided_count],
@@ -49,7 +52,7 @@ export async function GET(request: Request) {
   baris.forEach(([k, v]) => {
     const row = l1.addRow([k, v]);
     row.getCell(1).font = { bold: true };
-    if (typeof v === "number" && k !== "Jumlah transaksi" && k !== "Transaksi dibatalkan") {
+    if (typeof v === "number" && k !== "Jumlah transaksi" && k !== "Transaksi dibatalkan" && k !== "Jumlah retur") {
       row.getCell(2).numFmt = "#,##0";
     }
   });
