@@ -93,6 +93,42 @@ export async function batalkanPenjualan(
   redirect(`/cooperative/penjualan/${id}`);
 }
 
+export async function batalkanRetur(
+  saleId: string,
+  returId: string,
+  _prev: KasirState,
+  formData: FormData
+): Promise<KasirState> {
+  if (!idSchema.safeParse(saleId).success || !idSchema.safeParse(returId).success) {
+    return { error: "Data tidak valid." };
+  }
+
+  const supabase = await createClient();
+  const { data: sesi } = await supabase.auth.getClaims();
+  if (!sesi?.claims) return { error: "Sesi berakhir. Silakan masuk lagi." };
+
+  const parsed = batalSchema.safeParse({ reason: formData.get("reason") });
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Data tidak valid." };
+  }
+
+  const { error } = await supabase.rpc("void_return", {
+    p_return_id: returId,
+    p_reason: parsed.data.reason,
+  });
+  if (error) {
+    console.error("batal retur gagal:", error);
+    return { error: pesanDb(error.message, error.code) };
+  }
+
+  revalidatePath("/cooperative/penjualan");
+  revalidatePath(`/cooperative/penjualan/${saleId}`);
+  revalidatePath("/cooperative/shift");
+  revalidatePath("/cooperative/stok");
+  revalidatePath("/cooperative/laporan");
+  redirect(`/cooperative/penjualan/${saleId}`);
+}
+
 export async function buatRetur(
   saleId: string,
   payload: ReturInput

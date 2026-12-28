@@ -14,7 +14,7 @@ export function PenerimaanForm({
   hariIni, barang, pemasok,
 }: { hariIni: string; barang: Barang[]; pemasok: Pemasok[] }) {
   const [cari, setCari] = useState("");
-  const [baris, setBaris] = useState<Record<string, { qty: string; harga: string }>>({});
+  const [baris, setBaris] = useState<Record<string, { qty: string; harga: string; exp: string }>>({});
   const [pemasokId, setPemasokId] = useState("");
   const [faktur, setFaktur] = useState("");
   const [tanggal, setTanggal] = useState(hariIni);
@@ -45,7 +45,10 @@ export function PenerimaanForm({
         received_at: tanggal,
         note: catatan.trim() || undefined,
         update_buy_price: updateHarga,
-        baris: daftar.map((x) => ({ item_id: x.b.id, quantity: x.qty, unit_cost: x.harga })),
+        baris: daftar.map((x) => ({
+          item_id: x.b.id, quantity: x.qty, unit_cost: x.harga,
+          ...(baris[x.b.id].exp ? { expiry_date: baris[x.b.id].exp } : {}),
+        })),
       });
       if (h?.error) setError(h.error);
     });
@@ -81,7 +84,7 @@ export function PenerimaanForm({
         <div className="flex flex-wrap gap-2">
           {hasil.map((b) => (
             <button key={b.id} type="button"
-              onClick={() => setBaris((s) => (s[b.id] ? s : { ...s, [b.id]: { qty: "1", harga: String(b.harga) } }))}
+              onClick={() => setBaris((s) => (s[b.id] ? s : { ...s, [b.id]: { qty: "1", harga: String(b.harga), exp: "" } }))}
               className="rounded-md border px-3 py-1.5 text-xs hover:bg-slate-50">
               + {b.name}
             </button>
@@ -117,6 +120,12 @@ export function PenerimaanForm({
               </label>
               <span className="pt-4 text-right font-semibold">{formatRupiah(Math.round((qty || 0) * (harga || 0)))}</span>
             </div>
+            <label className="mt-2 block text-xs text-slate-500">
+              Tanggal kedaluwarsa (opsional)
+              <input type="date" min={tanggal} value={baris[b.id].exp}
+                onChange={(e) => setBaris((s) => ({ ...s, [b.id]: { ...s[b.id], exp: e.target.value } }))}
+                className="mt-0.5 w-full rounded-md border border-slate-300 px-2 py-1 text-sm text-slate-900 sm:w-48" />
+            </label>
           </div>
         ))}
         <label className="flex items-center gap-2 pt-2 text-sm">

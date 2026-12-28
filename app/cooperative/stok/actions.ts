@@ -23,6 +23,7 @@ function bacaBarang(fd: FormData) {
     min_stock: fd.get("min_stock"),
     status: fd.get("status"),
     notes: fd.get("notes"),
+    expiry_date: fd.get("expiry_date"),
   });
 }
 
@@ -36,6 +37,7 @@ function kolom(d: BarangInput) {
     min_stock: d.min_stock,
     status: d.status,
     notes: d.notes ?? null,
+    expiry_date: d.expiry_date ?? null,
   };
 }
 

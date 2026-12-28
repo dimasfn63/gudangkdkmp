@@ -22,6 +22,7 @@ export const penerimaanSchema = z.object({
         item_id: z.string().uuid(),
         quantity: z.number().positive("Jumlah harus lebih dari 0.").max(1_000_000_000),
         unit_cost: z.number().min(0, "Harga tidak boleh negatif.").max(1_000_000_000),
+        expiry_date: tanggal.optional(),
       })
     )
     .min(1, "Belum ada barang yang diterima.")

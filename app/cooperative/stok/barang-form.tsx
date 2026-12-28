@@ -93,6 +93,13 @@ export function BarangForm({
             <input id="min_stock" name="min_stock" type="number" min="0" step="any" inputMode="decimal" defaultValue={v("min_stock")} className={kelasInput} />
           </div>
         </div>
+        <div className="space-y-1 sm:max-w-xs">
+          <Label id="expiry_date">Tanggal kedaluwarsa (opsional)</Label>
+          <input id="expiry_date" name="expiry_date" type="date" defaultValue={v("expiry_date")} className={kelasInput} />
+          <p className="text-xs text-slate-500">
+            Isi bila barang punya masa simpan. Dipakai di menu Kedaluwarsa. Terisi otomatis dari penerimaan barang.
+          </p>
+        </div>
         <p className="text-xs text-slate-500">
           Stok minimum dipakai untuk peringatan &ldquo;menipis&rdquo;. Stok awal
           dicatat lewat tombol Barang masuk setelah barang disimpan.

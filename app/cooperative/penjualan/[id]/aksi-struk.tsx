@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { nomorWa } from "@/lib/kasir";
 import type { KasirState } from "../../kasir/actions";
 
@@ -19,19 +19,69 @@ export function AksiStruk({
 }) {
   const [state, formAction, pending] = useActionState(batal, awal);
   const [wa, setWa] = useState(telepon);
+  const [kertas, setKertas] = useState<"a4" | "80" | "58">("80");
+
+  useEffect(() => {
+    try {
+      const k = window.localStorage.getItem("kertas-struk");
+      if (k === "a4" || k === "80" || k === "58") setKertas(k);
+    } catch {}
+  }, []);
+
+  function pilihKertas(k: "a4" | "80" | "58") {
+    setKertas(k);
+    try {
+      window.localStorage.setItem("kertas-struk", k);
+    } catch {}
+  }
+
+  // Printer thermal dipakai lewat dialog cetak peramban (driver printer biasa).
+  function cetak() {
+    const lebar = kertas === "58" ? 54 : 76;
+    const css =
+      kertas === "a4"
+        ? ""
+        : `@media print{@page{size:${kertas}mm auto;margin:2mm}html,body{width:${kertas}mm!important;background:#fff!important}` +
+          `main{width:${lebar}mm!important;max-width:none!important;margin:0!important;padding:0!important}` +
+          `article{font-size:${kertas === "58" ? 10 : 11}px!important;line-height:1.35!important;padding:0!important;border:0!important}}`;
+    const el = document.createElement("style");
+    el.textContent = css;
+    document.head.appendChild(el);
+    const bersih = () => {
+      el.remove();
+      window.removeEventListener("afterprint", bersih);
+    };
+    window.addEventListener("afterprint", bersih);
+    window.print();
+  }
 
   const nomor = nomorWa(wa);
   const href = `https://wa.me/${nomor}?text=${encodeURIComponent(teksStruk)}`;
 
   return (
     <div className="space-y-4 print:hidden">
-      <button
-        type="button"
-        onClick={() => window.print()}
-        className="w-full rounded-md border px-4 py-2.5 text-sm font-semibold hover:bg-slate-50"
-      >
-        Cetak struk
-      </button>
+      <div className="space-y-2 rounded-lg border bg-white p-4">
+        <label htmlFor="kertas" className="text-sm font-medium">Ukuran kertas</label>
+        <select
+          id="kertas" value={kertas}
+          onChange={(e) => pilihKertas(e.target.value as "a4" | "80" | "58")}
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+        >
+          <option value="80">Thermal 80 mm</option>
+          <option value="58">Thermal 58 mm</option>
+          <option value="a4">Kertas biasa (A4)</option>
+        </select>
+        <button
+          type="button"
+          onClick={cetak}
+          className="w-full rounded-md border px-4 py-2.5 text-sm font-semibold hover:bg-slate-50"
+        >
+          Cetak struk
+        </button>
+        <p className="text-xs text-slate-500">
+          Pilih printer thermal di jendela cetak. Di HP Android, printer Bluetooth bisa lewat aplikasi seperti RawBT.
+        </p>
+      </div>
 
       <div className="space-y-2 rounded-lg border bg-white p-4">
         <label htmlFor="wa" className="text-sm font-medium">Kirim struk lewat WhatsApp</label>

@@ -21,7 +21,7 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
 
   const { data: barang } = await supabase
     .from("items")
-    .select("id, name, category, unit, buy_price, sell_price, min_stock, status, notes")
+    .select("id, name, category, unit, buy_price, sell_price, min_stock, status, notes, expiry_date")
     .eq("id", id)
     .eq("cooperative_id", koperasi.id)
     .maybeSingle();

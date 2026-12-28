@@ -26,7 +26,7 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
 
   const [{ data: item }, peran] = await Promise.all([
     supabase.from("goods_receipt_items")
-      .select("id, item_name, unit, quantity, unit_cost, line_total").eq("receipt_id", id).order("item_name"),
+      .select("id, item_name, unit, quantity, unit_cost, line_total, expiry_date").eq("receipt_id", id).order("item_name"),
     ambilPeranSaya(supabase, koperasi.id, data.claims.sub),
   ]);
   const bisaBatal = r.status === "completed" && adalahManajer(peran);
@@ -51,7 +51,7 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
           <div key={i.id} className="flex items-center justify-between gap-3 rounded-lg border bg-white p-3 text-sm">
             <div>
               <p className="font-medium">{i.item_name}</p>
-              <p className="text-xs text-slate-500">{formatAngka(i.quantity)} {i.unit} × {formatRupiah(i.unit_cost)}</p>
+              <p className="text-xs text-slate-500">{formatAngka(i.quantity)} {i.unit} × {formatRupiah(i.unit_cost)}{i.expiry_date ? ` · kedaluwarsa ${i.expiry_date}` : ""}</p>
             </div>
             <p className="font-semibold">{formatRupiah(i.line_total)}</p>
           </div>

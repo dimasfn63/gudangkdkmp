@@ -7,9 +7,10 @@ import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
 import { formatAngka, formatRupiah } from "@/lib/format";
 import { NAMA_METODE } from "@/lib/kasir";
 import { idSchema } from "@/lib/validations/kasir";
-import { batalkanPenjualan } from "../../kasir/actions";
+import { batalkanPenjualan, batalkanRetur } from "../../kasir/actions";
 import { AksiStruk } from "./aksi-struk";
 import { ReturForm } from "./retur-form";
+import { BatalRetur } from "./batal-retur";
 
 async function Isi({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -38,7 +39,7 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
       .order("item_name"),
     supabase
       .from("sale_returns")
-      .select("id, return_number, returned_at, reason, refund_method, refund_amount")
+      .select("id, return_number, returned_at, reason, refund_method, refund_amount, voided_at")
       .eq("sale_id", id)
       .order("returned_at"),
     supabase.from("sale_return_items").select("sale_item_id, quantity, return_id"),
@@ -47,7 +48,8 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
 
   const item = itemRes.data ?? [];
   const retur = returRes.data ?? [];
-  const idRetur = new Set(retur.map((r) => r.id));
+  const returAktif = retur.filter((r) => !r.voided_at);
+  const idRetur = new Set(returAktif.map((r) => r.id));
   const sudahRetur = new Map<string, number>();
   (returItemRes.data ?? [])
     .filter((r) => idRetur.has(r.return_id))
@@ -56,7 +58,7 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
     );
 
   const manajer = adalahManajer(peran);
-  const bisaBatal = s.status === "completed" && manajer && retur.length === 0;
+  const bisaBatal = s.status === "completed" && manajer && returAktif.length === 0;
   const bisaRetur = s.status === "completed" && manajer;
 
   let telepon = "";
@@ -158,9 +160,15 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
           <div className="space-y-1 border-t border-dashed pt-2 text-xs">
             <p className="font-semibold">Retur</p>
             {retur.map((r) => (
-              <div key={r.id} className={baris}>
-                <span>{r.return_number} · {r.reason} · {NAMA_METODE[r.refund_method] ?? r.refund_method}</span>
-                <span>− {formatRupiah(r.refund_amount)}</span>
+              <div key={r.id} className="space-y-1">
+                <div className={`${baris} ${r.voided_at ? "text-slate-400 line-through" : ""}`}>
+                  <span>{r.return_number} · {r.reason} · {NAMA_METODE[r.refund_method] ?? r.refund_method}</span>
+                  <span>− {formatRupiah(r.refund_amount)}</span>
+                </div>
+                {r.voided_at && <p className="text-slate-500">Retur ini dibatalkan.</p>}
+                {!r.voided_at && manajer && s.status === "completed" && (
+                  <BatalRetur aksi={batalkanRetur.bind(null, id, r.id)} nomor={r.return_number} />
+                )}
               </div>
             ))}
           </div>

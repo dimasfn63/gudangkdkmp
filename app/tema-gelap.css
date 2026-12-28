@@ -82,3 +82,9 @@
 .tema-gelap a.text-\[\#C8102E\]:hover { color: #ffa3b1; }
 .tema-gelap .shadow-sm, .tema-gelap .shadow-xl { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
 .tema-gelap ::selection { background: rgba(255, 107, 129, 0.35); }
+
+/* Cetak selalu terang */
+@media print {
+  .tema-gelap { background: #fff !important; color: #000 !important; }
+  .tema-gelap * { color: #000 !important; background-color: transparent !important; border-color: #999 !important; }
+}

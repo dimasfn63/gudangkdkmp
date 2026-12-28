@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
 import { formatRupiah } from "@/lib/format";
-import { BukaShiftForm, TutupShiftForm } from "./shift-forms";
+import { BukaShiftForm, KasShiftForm, TutupShiftForm } from "./shift-forms";
 
 const waktu = (iso: string | null) =>
   iso
@@ -37,6 +37,15 @@ async function Isi() {
     ? (await supabase.rpc("shift_summary", { p_shift_id: terbuka.id })).data?.[0]
     : null;
 
+  const { data: kasShift } = terbuka
+    ? await supabase
+        .from("cash_movements")
+        .select("id, kind, amount, reason, created_at")
+        .eq("shift_id", terbuka.id)
+        .order("created_at", { ascending: false })
+        .limit(20)
+    : { data: [] as { id: string; kind: string; amount: number; reason: string; created_at: string }[] };
+
   const { data: riwayat, error } = await supabase
     .from("cash_shifts")
     .select("id, opened_by, opened_at, closed_at, opening_cash, expected_cash, counted_cash, difference, status, close_note")
@@ -68,10 +77,28 @@ async function Isi() {
               <div className="flex justify-between"><dt>Modal laci</dt><dd>{formatRupiah(ringkas.opening_cash)}</dd></div>
               <div className="flex justify-between"><dt>Penjualan tunai ({ringkas.trx_count} transaksi)</dt><dd>{formatRupiah(ringkas.cash_sales)}</dd></div>
               <div className="flex justify-between"><dt>Retur tunai</dt><dd>− {formatRupiah(ringkas.cash_refunds)}</dd></div>
+              <div className="flex justify-between"><dt>Kas masuk</dt><dd>+ {formatRupiah(ringkas.cash_in)}</dd></div>
+              <div className="flex justify-between"><dt>Kas keluar</dt><dd>− {formatRupiah(ringkas.cash_out)}</dd></div>
               <div className="flex justify-between border-t pt-1 font-bold"><dt>Seharusnya ada di laci</dt><dd>{formatRupiah(ringkas.expected_cash)}</dd></div>
               <div className="flex justify-between text-slate-500"><dt>Penjualan non-tunai (Transfer/QRIS)</dt><dd>{formatRupiah(ringkas.other_sales)}</dd></div>
             </dl>
           </div>
+          <KasShiftForm shiftId={terbuka.id} />
+          {(kasShift ?? []).length > 0 && (
+            <div className="rounded-lg border bg-white p-4 text-sm">
+              <p className="mb-2 font-semibold">Kas masuk/keluar shift ini</p>
+              <ul className="space-y-1">
+                {(kasShift ?? []).map((k) => (
+                  <li key={k.id} className="flex justify-between gap-3">
+                    <span>{waktu(k.created_at)} · {k.reason}</span>
+                    <b className={k.kind === "in" ? "text-green-700" : "text-[#C8102E]"}>
+                      {k.kind === "in" ? "+" : "−"} {formatRupiah(k.amount)}
+                    </b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <TutupShiftForm shiftId={terbuka.id} harapan={formatRupiah(ringkas.expected_cash)} />
         </>
       )}

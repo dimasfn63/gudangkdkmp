@@ -46,6 +46,7 @@ function susunMenu(peran: PeranKoperasi | null): KelompokMenu[] {
         { href: "/cooperative/penerimaan", teks: "Penerimaan barang", ikon: "penerimaan" },
         { href: "/cooperative/pemasok", teks: "Pemasok", ikon: "pemasok" },
         { href: "/cooperative/opname", teks: "Stok opname", ikon: "opname" },
+        { href: "/cooperative/kedaluwarsa", teks: "Kedaluwarsa", ikon: "kedaluwarsa" },
       ],
     });
   }
@@ -56,6 +57,15 @@ function susunMenu(peran: PeranKoperasi | null): KelompokMenu[] {
         { href: "/cooperative/umkm", teks: "Data UMKM", ikon: "umkm" },
         { href: "/cooperative/laporan", teks: "Laporan", ikon: "laporan" },
         { href: "/cooperative/impor", teks: "Impor Excel", ikon: "impor" },
+      ],
+    });
+    kelompok.push({
+      judul: "Simpan pinjam",
+      item: [
+        { href: "/cooperative/anggota", teks: "Anggota dan simpanan", ikon: "anggota" },
+        { href: "/cooperative/pinjaman", teks: "Pinjaman", ikon: "pinjaman" },
+        { href: "/cooperative/shu", teks: "SHU / RAT", ikon: "shu" },
+        { href: "/cooperative/setoran", teks: "Setoran Agrinas", ikon: "setoran" },
       ],
     });
     kelompok.push({

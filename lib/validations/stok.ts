@@ -42,6 +42,7 @@ export const barangSchema = z.object({
   min_stock: angkaBoleh0("Stok minimum"),
   status: z.enum(["active", "inactive"], { message: "Pilih status." }),
   notes: opsional(z.string().trim().max(500, "Catatan maksimal 500 karakter.")),
+  expiry_date: opsional(z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Tanggal kedaluwarsa tidak valid.")),
 });
 
 export type BarangInput = z.infer<typeof barangSchema>;

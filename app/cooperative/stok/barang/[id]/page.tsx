@@ -22,7 +22,7 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
 
   const { data: barang } = await supabase
     .from("items_stock")
-    .select("id, name, category, unit, buy_price, sell_price, min_stock, stock, status, notes")
+    .select("id, name, category, unit, buy_price, sell_price, min_stock, stock, status, notes, expiry_date")
     .eq("id", id)
     .eq("cooperative_id", koperasi.id)
     .maybeSingle();
@@ -82,6 +82,7 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
             <p>Harga beli: <b>{formatRupiah(barang.buy_price)}</b></p>
             <p>Harga jual: <b>{formatRupiah(barang.sell_price)}</b></p>
             <p>Stok minimum: <b>{formatAngka(min)} {barang.unit}</b></p>
+            {barang.expiry_date && <p>Kedaluwarsa: <b>{barang.expiry_date}</b></p>}
             {barang.notes && <p className="mt-2 text-slate-600">{barang.notes}</p>}
           </div>
         </div>
