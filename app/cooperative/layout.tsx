@@ -6,6 +6,7 @@ import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer, type PeranKoperasi } from "@/lib/auth/peran";
 import { logout } from "@/lib/auth/actions";
 import "@/app/tema-gelap.css";
+import "@/app/shell-koperasi.css";
 import { PembungkusTema } from "@/components/layout/tema";
 import { SidebarKoperasi, type KelompokMenu } from "@/components/layout/sidebar-koperasi";
 
@@ -26,51 +27,56 @@ function susunMenu(peran: PeranKoperasi | null): KelompokMenu[] {
   const gudang = manajer || peran === "warehouse";
 
   const kelompok: KelompokMenu[] = [
-    { item: [{ href: "/cooperative/dashboard", teks: "Ringkasan", ikon: "ringkasan" }] },
+    { item: [{ href: "/cooperative/dashboard", teks: "Ringkasan", ikon: "ringkasan", desc: "Omzet, stok menipis, dan aktivitas terbaru" }] },
   ];
   if (jual) {
     kelompok.push({
       judul: "Harian",
+      ikon: "g_harian",
       item: [
-        { href: "/cooperative/kasir", teks: "Kasir", ikon: "kasir" },
-        { href: "/cooperative/shift", teks: "Shift kasir", ikon: "shift" },
-        { href: "/cooperative/penjualan", teks: "Riwayat penjualan", ikon: "riwayat" },
+        { href: "/cooperative/kasir", teks: "Kasir", ikon: "kasir", desc: "Catat penjualan, diskon, dan cetak struk" },
+        { href: "/cooperative/shift", teks: "Shift kasir", ikon: "shift", desc: "Buka dan tutup shift, kas masuk dan keluar" },
+        { href: "/cooperative/penjualan", teks: "Riwayat penjualan", ikon: "riwayat", desc: "Cari nota, struk, retur, dan pembatalan" },
       ],
     });
   }
   if (gudang) {
     kelompok.push({
       judul: "Barang",
+      ikon: "g_barang",
       item: [
-        { href: "/cooperative/stok", teks: "Stok barang", ikon: "stok" },
-        { href: "/cooperative/penerimaan", teks: "Penerimaan barang", ikon: "penerimaan" },
-        { href: "/cooperative/pemasok", teks: "Pemasok", ikon: "pemasok" },
-        { href: "/cooperative/opname", teks: "Stok opname", ikon: "opname" },
-        { href: "/cooperative/kedaluwarsa", teks: "Kedaluwarsa", ikon: "kedaluwarsa" },
+        { href: "/cooperative/stok", teks: "Stok barang", ikon: "stok", desc: "Daftar barang, harga, dan stok" },
+        { href: "/cooperative/penerimaan", teks: "Penerimaan barang", ikon: "penerimaan", desc: "Barang masuk dari pemasok" },
+        { href: "/cooperative/pemasok", teks: "Pemasok", ikon: "pemasok", desc: "Daftar pemasok" },
+        { href: "/cooperative/opname", teks: "Stok opname", ikon: "opname", desc: "Hitung ulang stok fisik" },
+        { href: "/cooperative/kedaluwarsa", teks: "Kedaluwarsa", ikon: "kedaluwarsa", desc: "Barang yang segera atau sudah kedaluwarsa" },
       ],
     });
   }
   if (manajer) {
     kelompok.push({
       judul: "Data dan laporan",
+      ikon: "g_data",
       item: [
-        { href: "/cooperative/umkm", teks: "Data UMKM", ikon: "umkm" },
-        { href: "/cooperative/laporan", teks: "Laporan", ikon: "laporan" },
-        { href: "/cooperative/impor", teks: "Impor Excel", ikon: "impor" },
+        { href: "/cooperative/umkm", teks: "Data UMKM", ikon: "umkm", desc: "Pendataan UMKM desa" },
+        { href: "/cooperative/laporan", teks: "Laporan", ikon: "laporan", desc: "Laporan penjualan, laba, dan Excel" },
+        { href: "/cooperative/impor", teks: "Impor Excel", ikon: "impor", desc: "Impor barang dan UMKM dari Excel" },
       ],
     });
     kelompok.push({
       judul: "Simpan pinjam",
+      ikon: "g_simpan",
       item: [
-        { href: "/cooperative/anggota", teks: "Anggota dan simpanan", ikon: "anggota" },
-        { href: "/cooperative/pinjaman", teks: "Pinjaman", ikon: "pinjaman" },
-        { href: "/cooperative/shu", teks: "SHU / RAT", ikon: "shu" },
-        { href: "/cooperative/setoran", teks: "Setoran Agrinas", ikon: "setoran" },
+        { href: "/cooperative/anggota", teks: "Anggota dan simpanan", ikon: "anggota", desc: "Data anggota, simpanan pokok, wajib, sukarela" },
+        { href: "/cooperative/pinjaman", teks: "Pinjaman", ikon: "pinjaman", desc: "Pencairan, jadwal, dan angsuran" },
+        { href: "/cooperative/shu", teks: "SHU / RAT", ikon: "shu", desc: "Hitung dan bagikan SHU" },
+        { href: "/cooperative/setoran", teks: "Setoran Agrinas", ikon: "setoran", desc: "Catat setoran uang ke Agrinas" },
       ],
     });
     kelompok.push({
       judul: "Pengaturan",
-      item: [{ href: "/cooperative/petugas", teks: "Petugas", ikon: "petugas" }],
+      ikon: "g_atur",
+      item: [{ href: "/cooperative/petugas", teks: "Petugas", ikon: "petugas", desc: "Tambah, nonaktifkan, dan reset sandi petugas" }],
     });
   }
   return kelompok;
@@ -97,11 +103,16 @@ async function Cangkang({ children }: { children: React.ReactNode }) {
   const kuki = await cookies();
   const gelap = kuki.get("tema")?.value === "gelap";
   const ciut = kuki.get("sidebar")?.value === "ciut";
+  const grupTutup = decodeURIComponent(kuki.get("grup")?.value ?? "").split("|").filter(Boolean);
+  const menu = susunMenu(peran);
+  const bisaJual = adalahManajer(peran) || peran === "cashier";
 
   return (
     <PembungkusTema awalGelap={gelap}>
       <SidebarKoperasi
-        kelompok={susunMenu(peran)}
+        kelompok={menu}
+        awalGrupTutup={grupTutup}
+        aksiUtama={bisaJual ? { href: "/cooperative/kasir", teks: "Kasir", ikon: "kasir" } : undefined}
         namaKoperasi={koperasi.name}
         namaPengguna={namaPengguna}
         namaPeran={peran ? NAMA_PERAN[peran] : "Anggota"}

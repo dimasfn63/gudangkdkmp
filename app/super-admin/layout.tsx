@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import "@/app/tema-gelap.css";
+import "@/app/shell-koperasi.css";
 import { PembungkusTema, TombolTemaMengambang } from "@/components/layout/tema";
 
 async function Pembungkus({ children }: { children: React.ReactNode }) {

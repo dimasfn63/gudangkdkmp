@@ -32,7 +32,7 @@ export function PembungkusTema({
 
   return (
     <KonteksTema.Provider value={nilai}>
-      <div className={`min-h-screen ${gelap ? "tema-gelap" : ""}`}>{children}</div>
+      <div className={`gk-vars ${gelap ? "tema-gelap" : ""}`} style={{ minHeight: "100vh" }}>{children}</div>
     </KonteksTema.Provider>
   );
 }
@@ -45,9 +45,9 @@ export function TombolTema({ className = "" }: { className?: string }) {
       onClick={ganti}
       aria-label={gelap ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
       title={gelap ? "Mode terang" : "Mode gelap"}
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 ${className}`}
+      className={`gk-btn ${className}`}
     >
-      {gelap ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+      {gelap ? <Sun size={18} /> : <Moon size={18} />}
     </button>
   );
 }
