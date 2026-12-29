@@ -50,6 +50,7 @@ function susunMenu(peran: PeranKoperasi | null): KelompokMenu[] {
         { href: "/cooperative/pemasok", teks: "Pemasok", ikon: "pemasok", desc: "Daftar pemasok" },
         { href: "/cooperative/opname", teks: "Stok opname", ikon: "opname", desc: "Hitung ulang stok fisik" },
         { href: "/cooperative/kedaluwarsa", teks: "Kedaluwarsa", ikon: "kedaluwarsa", desc: "Barang yang segera atau sudah kedaluwarsa" },
+        { href: "/cooperative/stb", teks: "Surat terima barang", ikon: "stb", desc: "Buat dan cetak STB" },
       ],
     });
   }
@@ -71,6 +72,14 @@ function susunMenu(peran: PeranKoperasi | null): KelompokMenu[] {
         { href: "/cooperative/pinjaman", teks: "Pinjaman", ikon: "pinjaman", desc: "Pencairan, jadwal, dan angsuran" },
         { href: "/cooperative/shu", teks: "SHU / RAT", ikon: "shu", desc: "Hitung dan bagikan SHU" },
         { href: "/cooperative/setoran", teks: "Setoran Agrinas", ikon: "setoran", desc: "Catat setoran uang ke Agrinas" },
+      ],
+    });
+    kelompok.push({
+      judul: "Surat",
+      ikon: "g_surat",
+      item: [
+        { href: "/cooperative/surat", teks: "Generator surat", ikon: "surat", desc: "Tulis, simpan, dan cetak surat" },
+        { href: "/cooperative/surat/kop", teks: "Kop surat", ikon: "kop", desc: "Logo, nama, alamat, dan penandatangan" },
       ],
     });
     kelompok.push({

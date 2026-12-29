@@ -193,6 +193,16 @@
   font-weight: 700;
 }
 
+/* Logo Gudang KDKMP (gambar transparan, tampil baik di mode terang dan gelap) */
+
+.gk-logo-img {
+  display: block;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+}
+
 .gk-brand-teks {
   min-width: 0;
   line-height: 1.25;

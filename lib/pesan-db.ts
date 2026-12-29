@@ -46,6 +46,7 @@ const PESAN: Record<string, string> = {
   KAS_TIDAK_CUKUP: "Uang di laci tidak cukup untuk kas keluar sebesar itu.",
   JENIS_KAS_TIDAK_VALID: "Jenis kas tidak valid.",
   RETUR_TIDAK_DITEMUKAN: "Retur tidak ditemukan.",
+  SURAT_BUKAN_DRAF: "Surat yang sudah final atau diarsipkan tidak bisa diubah. Kembalikan ke draf dulu.",
   KEDALUWARSA_TIDAK_VALID: "Tanggal kedaluwarsa tidak valid (tidak boleh sebelum tanggal terima, maksimal 10 tahun).",
 };
 

@@ -36,6 +36,10 @@ import {
   ArrowLeft,
   Search,
   Circle,
+  FileCheck,
+  FileText,
+  Mail,
+  Stamp,
   type LucideIcon,
 } from "lucide-react";
 import { TombolTema } from "@/components/layout/tema";
@@ -62,6 +66,10 @@ const IKON: Record<string, LucideIcon> = {
   laporan: FileBarChart,
   impor: FileUp,
   petugas: Users,
+  stb: FileCheck,
+  surat: FileText,
+  kop: Stamp,
+  g_surat: Mail,
   // ikon kelompok
   g_harian: Zap,
   g_barang: Package,
@@ -197,7 +205,7 @@ export function SidebarKoperasi({
       <div className="gk-panel" data-mini={mini ? "true" : "false"}>
         <div className="gk-head">
           <Link href="/cooperative/dashboard" onClick={() => setLaci(false)} aria-label="Ke halaman ringkasan" className="gk-brand">
-            <span className="gk-logo" title={namaKoperasi}>{inisial(namaKoperasi)}</span>
+            <img src="/logo-gudang.png" alt="Gudang KDKMP" width={40} height={40} className="gk-logo-img" title={namaKoperasi} />
             <span className="gk-brand-teks">
               <span className="gk-brand-nama" title={namaKoperasi}>{namaKoperasi}</span>
               <span className="gk-brand-sub">Gudang KDKMP</span>
@@ -205,10 +213,10 @@ export function SidebarKoperasi({
           </Link>
           {dalamLaci && (
             <button
-                type="button"
-                onClick={() => setLaci(false)}
-                aria-label="Tutup menu"
-                className="gk-btn">
+              type="button"
+              onClick={() => setLaci(false)}
+              aria-label="Tutup menu"
+              className="gk-btn">
               <X size={20} />
             </button>
           )}

@@ -53,7 +53,8 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (sudahLogin && path === "/login") {
+  // Pengguna yang sudah login tidak perlu melihat beranda/login lagi: arahkan ke pengarah /dashboard.
+  if (sudahLogin && (path === "/login" || path === "/")) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     url.search = "";
