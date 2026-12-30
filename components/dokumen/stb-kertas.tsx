@@ -16,13 +16,13 @@ export type StbData = {
   items: { item_name: string; spec: string | null; qty: number | string; unit: string | null; condition: string | null; remarks: string | null }[];
 };
 
-function Salinan({ d, kop, baris, semua = false }: { d: StbData; kop: Kop; baris: number; semua?: boolean }) {
+function Salinan({ d, baris, semua = false }: { d: StbData; baris: number; semua?: boolean }) {
   const kosong = Math.max(0, baris - d.items.length);
   return (
     <section className="stb-salinan" style={semua ? undefined : { flex: "1 1 0", minHeight: 0 }}>
       <div className="stb-kepala">
         <div className="stb-logo">
-          {kop.logo_data ? <img src={kop.logo_data} alt="" /> : <b>{kop.org_name}</b>}
+          <img src="/logo-agrinas.png" alt="Agrinas Pangan Nusantara" />
         </div>
         <div className="stb-judul">SURAT TERIMA BARANG</div>
       </div>
@@ -71,7 +71,8 @@ function Salinan({ d, kop, baris, semua = false }: { d: StbData; kop: Kop; baris
 }
 
 // Satu lembar kertas berisi 1 atau 2 salinan identik (arsip dan pengirim).
-export function StbKertas({ d, kop }: { d: StbData; kop: Kop }) {
+// Logo kepala STB tetap logo Agrinas Pangan Nusantara (public/logo-agrinas.png); kop koperasi dipakai untuk surat.
+export function StbKertas({ d }: { d: StbData; kop?: Kop }) {
   const k = KERTAS[d.paper];
   const n = salinanEfektif(d.paper, d.copies);
   const otomatis = barisOtomatis(d.paper, d.copies);
@@ -91,7 +92,7 @@ export function StbKertas({ d, kop }: { d: StbData; kop: Kop }) {
               className="dk-lembar"
               style={{ width: `${k.lebar}mm`, minHeight: `${k.tinggi - 1}mm`, padding: "6mm", marginBottom: "4mm", overflow: "visible", pageBreakAfter: i < n - 1 ? "always" : "auto" }}
             >
-              <Salinan d={d} kop={kop} baris={baris} semua />
+              <Salinan d={d} baris={baris} semua />
             </div>
           ))}
         </div>
@@ -105,7 +106,7 @@ export function StbKertas({ d, kop }: { d: StbData; kop: Kop }) {
       <div className="dk-layar">
         <div className="dk-lembar" style={{ width: `${k.lebar}mm`, height: `${k.tinggi - 1}mm`, padding: "6mm", display: "flex", flexDirection: "column" }}>
           {Array.from({ length: n }).map((_, i) => (
-            <Salinan key={i} d={d} kop={kop} baris={baris} />
+            <Salinan key={i} d={d} baris={baris} />
           ))}
         </div>
       </div>
