@@ -63,8 +63,10 @@
 
 .gk-shell {
   display: flex;
+  /* Ambil yang terbesar dari vh/dvh/svh: di browser tablet/HP, dvh bisa lebih kecil dari area yang terlihat
+     sehingga footer "melayang" dan ada jeda kosong di bawah. */
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: max(100vh, 100dvh);
   background: var(--gk-bg);
   color: var(--gk-text);
 }
@@ -871,3 +873,7 @@
     padding: 0;
   }
 }
+
+/* Latar di luar kerangka (area di bawah footer pada layar tinggi) ikut tema, bukan putih/hitam bawaan browser. */
+html:has(.gk-shell) { background: #f8fafc; }
+html:has(.tema-gelap .gk-shell), html:has(.gk-shell.tema-gelap) { background: #0b1220; }
