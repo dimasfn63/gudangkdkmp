@@ -6,6 +6,7 @@ import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
 import { hariIniJakarta } from "@/lib/format";
 import { OpnameForm } from "./opname-form";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi() {
   const supabase = await createClient();
@@ -46,7 +47,7 @@ async function Isi() {
 
 export default function OpnameBaruPage() {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi />
     </Suspense>
   );

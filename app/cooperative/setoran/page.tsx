@@ -4,6 +4,7 @@ import { formatRupiah, hariIniJakarta } from "@/lib/format";
 import { BatalAlasan } from "@/components/layout/batal-alasan";
 import { catatSetoran, ubahStatusSetoran } from "./actions";
 import { FormSetoran, TombolKonfirmasi } from "./setoran-forms";
+import { Memuat } from "@/components/layout/memuat";
 
 const LABEL: Record<string, string> = { disetor: "Menunggu konfirmasi", dikonfirmasi: "Dikonfirmasi", dibatalkan: "Dibatalkan" };
 const WARNA: Record<string, string> = {
@@ -98,7 +99,7 @@ async function Isi() {
 
 export default function SetoranPage() {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi />
     </Suspense>
   );

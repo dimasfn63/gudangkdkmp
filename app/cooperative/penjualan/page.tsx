@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { formatRupiah, hariIniJakarta } from "@/lib/format";
 import { NAMA_METODE } from "@/lib/kasir";
+import { Memuat } from "@/components/layout/memuat";
 
 const TGL = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -166,7 +167,7 @@ export default function PenjualanPage({
   searchParams: Promise<{ dari?: string; sampai?: string; q?: string }>;
 }) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi searchParams={searchParams} />
     </Suspense>
   );

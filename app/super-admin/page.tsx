@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AkunBar } from "@/components/layout/akun-bar";
 import { formatRupiah } from "@/lib/format";
+import { Memuat } from "@/components/layout/memuat";
 
 const LABEL_STATUS: Record<string, string> = {
   active: "Aktif",
@@ -67,12 +68,16 @@ async function Isi() {
             <h1 className="text-2xl font-bold">Dashboard Super Admin</h1>
             <p className="text-sm text-slate-600">Ringkasan seluruh koperasi</p>
           </div>
+          <div className="flex flex-wrap gap-2">
+          <Link href="/super-admin/pengajuan" className="rounded-md border px-4 py-2 text-sm font-semibold hover:bg-slate-50">Pengajuan akses</Link>
+          <Link href="/super-admin/undangan" className="rounded-md border px-4 py-2 text-sm font-semibold hover:bg-slate-50">Undangan</Link>
           <Link
             href="/super-admin/koperasi/baru"
             className="rounded-md bg-[#C8102E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8F001B]"
           >
             + Tambah koperasi
           </Link>
+          </div>
         </div>
 
         {error && (
@@ -134,7 +139,7 @@ async function Isi() {
 
 export default function SuperAdminPage() {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi />
     </Suspense>
   );

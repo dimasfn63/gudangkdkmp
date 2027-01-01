@@ -5,6 +5,7 @@ import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
 import { formatRupiah } from "@/lib/format";
 import { BukaShiftForm, KasShiftForm, TutupShiftForm } from "./shift-forms";
+import { Memuat } from "@/components/layout/memuat";
 
 const waktu = (iso: string | null) =>
   iso
@@ -140,7 +141,7 @@ async function Isi() {
 
 export default function ShiftPage() {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi />
     </Suspense>
   );

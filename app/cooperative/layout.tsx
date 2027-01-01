@@ -9,6 +9,7 @@ import "@/app/tema-gelap.css";
 import "@/app/shell-koperasi.css";
 import { PembungkusTema } from "@/components/layout/tema";
 import { SidebarKoperasi, type KelompokMenu } from "@/components/layout/sidebar-koperasi";
+import { Memuat } from "@/components/layout/memuat";
 
 export const metadata = {
   title: { default: "Gudang KDKMP", template: "%s | Gudang KDKMP" },
@@ -136,7 +137,7 @@ async function Cangkang({ children }: { children: React.ReactNode }) {
 
 export default function CooperativeLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="layar" />}>
       <Cangkang>{children}</Cangkang>
     </Suspense>
   );

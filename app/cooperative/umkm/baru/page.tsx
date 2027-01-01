@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { UmkmForm } from "../umkm-form";
 import { tambahUmkm } from "../actions";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi() {
   const supabase = await createClient();
@@ -30,7 +31,7 @@ async function Isi() {
 
 export default function TambahUmkmPage() {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi />
     </Suspense>
   );

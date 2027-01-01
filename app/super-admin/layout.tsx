@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import "@/app/tema-gelap.css";
 import "@/app/shell-koperasi.css";
 import { PembungkusTema, TombolTemaMengambang } from "@/components/layout/tema";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Pembungkus({ children }: { children: React.ReactNode }) {
   const kuki = await cookies();
@@ -17,7 +18,7 @@ async function Pembungkus({ children }: { children: React.ReactNode }) {
 
 export default function SuperAdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="layar" />}>
       <Pembungkus>{children}</Pembungkus>
     </Suspense>
   );

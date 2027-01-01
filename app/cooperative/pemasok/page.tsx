@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
 import { FormPemasok, TombolStatusPemasok } from "./pemasok-client";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi() {
   const supabase = await createClient();
@@ -60,7 +61,7 @@ async function Isi() {
 
 export default function PemasokPage() {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi />
     </Suspense>
   );

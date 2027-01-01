@@ -132,7 +132,10 @@ export function Cta() {
         <div className="bd-cta">
           <h2>Mulai Kelola Koperasi dengan Lebih Terstruktur</h2>
           <p>Gunakan Gudang-KDKMP sebagai pendukung pengelolaan operasional koperasi secara digital.</p>
-          <Link href="/login" className="bd-btn bd-btn-terang bd-btn-besar">Masuk ke Gudang-KDKMP <ArrowRight size={18} /></Link>
+          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
+            <Link href="/daftar" className="bd-btn bd-btn-terang bd-btn-besar">Ajukan Akses <ArrowRight size={18} /></Link>
+            <Link href="/login" className="bd-btn bd-btn-terang bd-btn-besar">Masuk ke Gudang-KDKMP</Link>
+          </div>
         </div>
       </div>
     </section>
@@ -151,6 +154,7 @@ export function Footer() {
         <nav aria-label="Navigasi footer">
           {tautan.map((t) => <a key={t.href} href={t.href}>{t.teks === "Tentang Aplikasi" ? "Tentang" : t.teks}</a>)}
           <Link href="/login">Login</Link>
+          <Link href="/daftar">Ajukan Akses</Link>
         </nav>
       </div>
       <div className="bd-wadah bd-footer-bawah">

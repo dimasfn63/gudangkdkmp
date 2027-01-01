@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { formatAngka, hariIniJakarta } from "@/lib/format";
 import { selisihHari, tambahHari } from "@/lib/tanggal";
+import { Memuat } from "@/components/layout/memuat";
 
 const PILIHAN = [7, 30, 90];
 
@@ -124,7 +125,7 @@ async function Isi({ searchParams }: { searchParams: Promise<{ hari?: string }> 
 
 export default function KedaluwarsaPage({ searchParams }: { searchParams: Promise<{ hari?: string }> }) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi searchParams={searchParams} />
     </Suspense>
   );

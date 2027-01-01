@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { formatAngka } from "@/lib/format";
+import { Memuat } from "@/components/layout/memuat";
 
 type Props = {
   searchParams: Promise<{ q?: string | string[]; menipis?: string | string[] }>;
@@ -146,7 +147,7 @@ async function Isi({ searchParams }: Props) {
 
 export default function StokPage({ searchParams }: Props) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi searchParams={searchParams} />
     </Suspense>
   );

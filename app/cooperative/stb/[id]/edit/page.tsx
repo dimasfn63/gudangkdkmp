@@ -5,6 +5,7 @@ import { sesiGudang } from "@/lib/auth/gudang";
 import { idSchema } from "@/lib/validations/gudang";
 import { adalahKertas } from "@/lib/dokumen";
 import { FormStb } from "../../form-stb";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -37,5 +38,5 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
 }
 
 export default function Halaman({ params }: { params: Promise<{ id: string }> }) {
-  return <Suspense fallback={<p className="p-8">Memuat...</p>}><Isi params={params} /></Suspense>;
+  return <Suspense fallback={<Memuat varian="isi" />}><Isi params={params} /></Suspense>;
 }

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { sesiManajer } from "@/lib/auth/manajer";
 import { formatRupiah } from "@/lib/format";
+import { Memuat } from "@/components/layout/memuat";
 
 const FILTER = [
   { k: "aktif", t: "Aktif" },
@@ -88,7 +89,7 @@ async function Isi({ searchParams }: { searchParams: Promise<{ status?: string }
 
 export default function PinjamanPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi searchParams={searchParams} />
     </Suspense>
   );

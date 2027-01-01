@@ -8,6 +8,7 @@ import { StbKertas } from "@/components/dokumen/stb-kertas";
 import { TombolCetak } from "@/components/dokumen/tombol-cetak";
 import { BatalAlasan } from "@/components/layout/batal-alasan";
 import { batalkanStb } from "../actions";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -59,5 +60,5 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
 }
 
 export default function Halaman({ params }: { params: Promise<{ id: string }> }) {
-  return <Suspense fallback={<p className="p-8">Memuat...</p>}><Isi params={params} /></Suspense>;
+  return <Suspense fallback={<Memuat varian="isi" />}><Isi params={params} /></Suspense>;
 }

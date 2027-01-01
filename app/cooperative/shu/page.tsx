@@ -5,6 +5,7 @@ import { formatRupiah, hariIniJakarta } from "@/lib/format";
 import { BAGIAN_SHU } from "@/lib/shu";
 import { hitungShu } from "./actions";
 import { FormShu } from "./shu-form";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi() {
   const { supabase, koperasi } = await sesiManajer();
@@ -64,7 +65,7 @@ async function Isi() {
 
 export default function ShuPage() {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi />
     </Suspense>
   );

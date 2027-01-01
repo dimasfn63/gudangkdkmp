@@ -3,6 +3,7 @@ import Link from "next/link";
 import { sesiGudang } from "@/lib/auth/gudang";
 import { bersihkanCari, tanggalIndo } from "@/lib/dokumen";
 import { formatAngka } from "@/lib/format";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi({ searchParams }: { searchParams: Promise<{ q?: string; tgl?: string; batal?: string }> }) {
   const sp = await searchParams;
@@ -60,5 +61,5 @@ async function Isi({ searchParams }: { searchParams: Promise<{ q?: string; tgl?:
 }
 
 export default function Halaman({ searchParams }: { searchParams: Promise<{ q?: string; tgl?: string; batal?: string }> }) {
-  return <Suspense fallback={<p className="p-8">Memuat...</p>}><Isi searchParams={searchParams} /></Suspense>;
+  return <Suspense fallback={<Memuat varian="isi" />}><Isi searchParams={searchParams} /></Suspense>;
 }

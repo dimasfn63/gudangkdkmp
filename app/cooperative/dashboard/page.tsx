@@ -6,6 +6,7 @@ import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
 import { formatRupiah, hariIniJakarta } from "@/lib/format";
 import { tambahHari } from "@/lib/tanggal";
+import { Memuat } from "@/components/layout/memuat";
 
 const tombol =
   "rounded-md bg-[#C8102E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8F001B]";
@@ -138,7 +139,7 @@ async function Isi() {
 
 export default function CooperativeDashboardPage() {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi />
     </Suspense>
   );

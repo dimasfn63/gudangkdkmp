@@ -7,6 +7,7 @@ import { idSchema } from "@/lib/validations/gudang";
 import { BatalAlasan } from "@/components/layout/batal-alasan";
 import { FormSimpanan, FormUbahAnggota } from "../anggota-forms";
 import { batalkanSimpanan, catatSimpanan, ubahAnggota } from "../actions";
+import { Memuat } from "@/components/layout/memuat";
 
 const NAMA_JENIS: Record<string, string> = { pokok: "Pokok", wajib: "Wajib", sukarela: "Sukarela" };
 
@@ -118,7 +119,7 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
 
 export default function AnggotaDetailPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi params={params} />
     </Suspense>
   );

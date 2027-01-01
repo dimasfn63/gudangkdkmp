@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { sesiManajer } from "@/lib/auth/manajer";
 import { bersihkanCari, tanggalIndo } from "@/lib/dokumen";
+import { Memuat } from "@/components/layout/memuat";
 
 const NAMA: Record<string, string> = { draft: "Draf", final: "Final", archived: "Arsip" };
 type SP = { q?: string; status?: string; dari?: string; sampai?: string };
@@ -64,5 +65,5 @@ async function Isi({ searchParams }: { searchParams: Promise<SP> }) {
 }
 
 export default function Halaman({ searchParams }: { searchParams: Promise<SP> }) {
-  return <Suspense fallback={<p className="p-8">Memuat...</p>}><Isi searchParams={searchParams} /></Suspense>;
+  return <Suspense fallback={<Memuat varian="isi" />}><Isi searchParams={searchParams} /></Suspense>;
 }

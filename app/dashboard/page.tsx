@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { Memuat } from "@/components/layout/memuat";
 
 // Halaman pengarah: menentukan tujuan pengguna setelah login
 // berdasarkan peran dan status koperasinya.
@@ -26,7 +27,7 @@ async function Pengarah(): Promise<never> {
 
 export default function DashboardPage() {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Pengarah />
     </Suspense>
   );

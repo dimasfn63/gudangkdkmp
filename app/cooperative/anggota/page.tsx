@@ -4,6 +4,7 @@ import { sesiManajer } from "@/lib/auth/manajer";
 import { formatRupiah, hariIniJakarta } from "@/lib/format";
 import { tambahAnggota } from "./actions";
 import { FormAnggotaBaru } from "./anggota-forms";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const sp = await searchParams;
@@ -88,7 +89,7 @@ async function Isi({ searchParams }: { searchParams: Promise<{ q?: string }> }) 
 
 export default function AnggotaPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi searchParams={searchParams} />
     </Suspense>
   );

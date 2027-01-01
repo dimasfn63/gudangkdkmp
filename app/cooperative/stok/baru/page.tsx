@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { BarangForm } from "../barang-form";
 import { tambahBarang } from "../actions";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi() {
   const supabase = await createClient();
@@ -34,7 +35,7 @@ async function Isi() {
 
 export default function TambahBarangPage() {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi />
     </Suspense>
   );

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AkunBar } from "@/components/layout/akun-bar";
+import { Memuat } from "@/components/layout/memuat";
 
 const LABEL_STATUS: Record<string, string> = {
   pending_email_verification: "Menunggu verifikasi email",
@@ -57,7 +58,7 @@ async function Isi() {
 
 export default function StatusPendaftaranPage() {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi />
     </Suspense>
   );

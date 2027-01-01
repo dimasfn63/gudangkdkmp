@@ -8,6 +8,7 @@ import { formatAngka, formatRupiah, hariIniJakarta } from "@/lib/format";
 import { NAMA_METODE } from "@/lib/kasir";
 import { ambilLaporan } from "@/lib/laporan";
 import { akhirBulan, awalBulan, tambahHari, tanggalValid } from "@/lib/tanggal";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi({
   searchParams,
@@ -167,7 +168,7 @@ export default function LaporanPage({
   searchParams: Promise<{ dari?: string; sampai?: string }>;
 }) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi searchParams={searchParams} />
     </Suspense>
   );

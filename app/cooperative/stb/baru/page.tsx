@@ -3,6 +3,7 @@ import Link from "next/link";
 import { sesiGudang } from "@/lib/auth/gudang";
 import { hariIniJakarta } from "@/lib/format";
 import { FormStb } from "../form-stb";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi() {
   const { koperasi } = await sesiGudang();
@@ -27,5 +28,5 @@ async function Isi() {
 }
 
 export default function Halaman() {
-  return <Suspense fallback={<p className="p-8">Memuat...</p>}><Isi /></Suspense>;
+  return <Suspense fallback={<Memuat varian="isi" />}><Isi /></Suspense>;
 }

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { JENIS_USAHA } from "@/lib/validations/umkm";
+import { Memuat } from "@/components/layout/memuat";
 
 type Props = {
   searchParams: Promise<{ q?: string | string[]; jenis?: string | string[] }>;
@@ -152,7 +153,7 @@ async function Isi({ searchParams }: Props) {
 
 export default function UmkmPage({ searchParams }: Props) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi searchParams={searchParams} />
     </Suspense>
   );

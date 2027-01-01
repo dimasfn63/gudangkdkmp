@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
 import { ImporForm } from "./impor-form";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi({ searchParams }: { searchParams: Promise<{ jenis?: string }> }) {
   const sp = await searchParams;
@@ -64,7 +65,7 @@ async function Isi({ searchParams }: { searchParams: Promise<{ jenis?: string }>
 
 export default function ImporPage({ searchParams }: { searchParams: Promise<{ jenis?: string }> }) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi searchParams={searchParams} />
     </Suspense>
   );

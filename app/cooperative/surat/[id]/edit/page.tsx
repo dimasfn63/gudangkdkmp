@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { sesiManajer } from "@/lib/auth/manajer";
 import { idSchema } from "@/lib/validations/gudang";
 import { FormSurat } from "../../form-surat";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -29,5 +30,5 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
 }
 
 export default function Halaman({ params }: { params: Promise<{ id: string }> }) {
-  return <Suspense fallback={<p className="p-8">Memuat...</p>}><Isi params={params} /></Suspense>;
+  return <Suspense fallback={<Memuat varian="isi" />}><Isi params={params} /></Suspense>;
 }

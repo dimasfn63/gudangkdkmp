@@ -11,6 +11,7 @@ import { batalkanPenjualan, batalkanRetur } from "../../kasir/actions";
 import { AksiStruk } from "./aksi-struk";
 import { ReturForm } from "./retur-form";
 import { BatalRetur } from "./batal-retur";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -200,7 +201,7 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
 
 export default function StrukPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi params={params} />
     </Suspense>
   );

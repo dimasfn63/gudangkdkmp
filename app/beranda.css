@@ -160,3 +160,15 @@
 .bd-form-galat { padding: 0.7rem 0.8rem; border-radius: 0.55rem; font-size: 0.85rem; background: var(--gk-accent-soft); color: var(--gk-accent-text); }
 .bd-penuh { width: 100%; }
 .bd-btn:disabled { opacity: 0.65; cursor: default; }
+
+/* pengajuan akses & undangan */
+.bd-kartu-lebar { max-width: 32rem; }
+.bd-form-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+@media (max-width: 480px) { .bd-form-dua { grid-template-columns: 1fr; } }
+.bd-halaman .bd-form-catatan { font-size: 0.75rem; color: var(--gk-muted); text-align: center; }
+.bd-halaman .bd-tautan { color: var(--gk-accent-text, var(--gk-accent)); font-weight: 600; text-decoration: underline; }
+.bd-sukses { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; padding: 0.5rem 0; color: #15803d; }
+.bd-sukses h2 { font-size: 1.15rem; color: var(--gk-text); }
+.bd-halaman .bd-sukses p { font-size: 0.9rem; line-height: 1.55; color: var(--gk-muted); }
+.bd-input[readonly] { opacity: 0.75; cursor: not-allowed; }
+.bd-halaman .bd-info { padding: 0.7rem 0.8rem; border-radius: 0.55rem; font-size: 0.85rem; background: var(--bd-alt); color: var(--gk-text); line-height: 1.5; }

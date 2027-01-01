@@ -8,6 +8,7 @@ import { formatAngka, formatRupiah } from "@/lib/format";
 import { idSchema } from "@/lib/validations/gudang";
 import { batalkanPenerimaan } from "../actions";
 import { BatalPenerimaan } from "./batal-penerimaan";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -68,7 +69,7 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
 
 export default function PenerimaanDetailPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi params={params} />
     </Suspense>
   );

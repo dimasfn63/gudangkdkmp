@@ -6,6 +6,7 @@ import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { idSchema } from "@/lib/validations/umkm";
 import { UmkmForm } from "../umkm-form";
 import { ubahUmkm } from "../actions";
+import { Memuat } from "@/components/layout/memuat";
 
 async function Isi({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -53,7 +54,7 @@ export default function UbahUmkmPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi params={params} />
     </Suspense>
   );

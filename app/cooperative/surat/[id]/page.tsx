@@ -7,6 +7,7 @@ import { ambilKop } from "@/lib/dokumen";
 import { SuratKertas } from "@/components/dokumen/surat-kertas";
 import { TombolCetak } from "@/components/dokumen/tombol-cetak";
 import { TombolStatusSurat } from "./aksi-surat";
+import { Memuat } from "@/components/layout/memuat";
 
 const NAMA = { draft: "Draf", final: "Final", archived: "Arsip" } as const;
 
@@ -53,5 +54,5 @@ async function Isi({ params }: { params: Promise<{ id: string }> }) {
 }
 
 export default function Halaman({ params }: { params: Promise<{ id: string }> }) {
-  return <Suspense fallback={<p className="p-8">Memuat...</p>}><Isi params={params} /></Suspense>;
+  return <Suspense fallback={<Memuat varian="isi" />}><Isi params={params} /></Suspense>;
 }

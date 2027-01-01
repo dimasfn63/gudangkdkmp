@@ -60,7 +60,7 @@ export function Navbar({ halamanLain = false }: { halamanLain?: boolean }) {
         <div className="bd-nav-aksi">
           <TombolTema />
           {!halamanLain && <Link href="/login" className="bd-btn bd-btn-garis bd-hanya-lebar">Login</Link>}
-          {!halamanLain && <Link href="/login" className="bd-btn bd-btn-utama bd-hanya-lebar">Mulai Kelola</Link>}
+          {!halamanLain && <Link href="/daftar" className="bd-btn bd-btn-utama bd-hanya-lebar">Ajukan Akses</Link>}
           <button type="button" className="gk-btn bd-hanya-kecil" onClick={() => setBuka((b) => !b)} aria-label={buka ? "Tutup menu" : "Buka menu"} aria-expanded={buka}>
             {buka ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -77,7 +77,7 @@ export function Navbar({ halamanLain = false }: { halamanLain?: boolean }) {
           {!halamanLain && (
             <div className="bd-nav-laci-aksi">
               <Link href="/login" className="bd-btn bd-btn-garis">Login</Link>
-              <Link href="/login" className="bd-btn bd-btn-utama">Mulai Kelola</Link>
+              <Link href="/daftar" className="bd-btn bd-btn-utama">Ajukan Akses</Link>
             </div>
           )}
         </div>

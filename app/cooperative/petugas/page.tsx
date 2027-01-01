@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ambilKoperasiSaya } from "@/lib/auth/koperasi";
 import { ambilPeranSaya, adalahManajer } from "@/lib/auth/peran";
 import { AksiPetugas, FormTambahPetugas } from "./petugas-client";
+import { Memuat } from "@/components/layout/memuat";
 
 const NAMA_PERAN: Record<string, string> = {
   cooperative_admin: "Admin koperasi",
@@ -79,7 +80,7 @@ async function Isi() {
 
 export default function PetugasPage() {
   return (
-    <Suspense fallback={<p className="p-8">Memuat...</p>}>
+    <Suspense fallback={<Memuat varian="isi" />}>
       <Isi />
     </Suspense>
   );

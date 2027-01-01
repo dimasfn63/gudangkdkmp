@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { cookies } from "next/headers";
 import "@/app/tema-gelap.css";
 import "@/app/shell-koperasi.css";
@@ -20,7 +21,7 @@ function Isi({ gelap }: { gelap: boolean }) {
             <Logo ukuran={44} />
             <p className="bd-login-sub">Masuk ke akun koperasi Anda</p>
             <LoginForm />
-            <p className="bd-login-catatan">Akun dibuat oleh admin aplikasi. Hubungi admin jika Anda belum memilikinya.</p>
+            <p className="bd-login-catatan">Belum punya akun? <Link href="/daftar" className="bd-tautan">Ajukan akses</Link></p>
           </div>
         </main>
       </div>
